@@ -1,0 +1,88 @@
+﻿@model SalonManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Add Service Category";
+}
+
+<style>
+    .card-info.card-outline {
+        border-top: 3px solid #17a2b8 !important;
+    }
+</style>
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Add Categories</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-info card-outline shadow">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-tag-fill me-2"></i> Create New Category
+                        </h3>
+                    </div>
+
+                    <form asp-action="Create">
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryName" class="form-label fw-bold">Category Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                                    <input asp-for="CategoryName" id="categoryInput" class="form-control" placeholder="Select or type..." />
+
+                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Suggestions
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Hair & Styling')">Hair & Styling</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Skin & Facial')">Skin & Facial</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Aesthetics & Party Prep')">Aesthetics & Party Prep</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Bridal Packages')">Bridal Packages</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Heena/Mehndi')">Heena/Mehndi</a></li>
+                                    </ul>
+                                </div>
+                                <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryDescription" class="form-label fw-bold">Description</label>
+                                <textarea asp-for="CategoryDescription" class="form-control" rows="3" placeholder="Briefly describe what this category covers..."></textarea>
+                                <span asp-validation-for="CategoryDescription" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light">
+                            <button type="submit" class="btn btn-info px-4 shadow-sm">
+                                <i class="bi bi-plus-circle me-1"></i> Add Category
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        function setCategory(val) {
+            document.getElementById('categoryInput').value = val;
+        }
+    </script>
+}

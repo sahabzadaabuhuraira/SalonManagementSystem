@@ -1,0 +1,77 @@
+﻿@model SalonManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Unenroll Student";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger">Cancel Enrollment</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-outline card-danger shadow">
+                    <div class="card-header">
+                        <h3 class="card-title text-danger">
+                            <i class="bi bi-exclamation-octagon-fill me-2"></i>
+                            Confirm Permanent Removal
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="alert alert-danger border-0">
+                            <h5><i class="icon bi bi-shield-exclamation"></i> Warning!</h5>
+                            Deleting <strong>@Model.StudentName</strong> will permanently remove all their academic progress and fee history from the Cinderella Academy records.
+                        </div>
+
+                        <dl class="row mt-4 px-3">
+                            <dt class="col-sm-4 text-muted">Student Name</dt>
+                            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.StudentName)</dd>
+
+                            <dt class="col-sm-4 text-muted">Enrollment Date</dt>
+                            <dd class="col-sm-8">@Model.EnrollmentDate.ToString("dd MMM yyyy")</dd>
+
+                            <dt class="col-sm-4 text-muted">Total Fee</dt>
+                            <dd class="col-sm-8 text-danger fw-bold">Rs. @Model.Fee.ToString("N0")</dd>
+
+                            <dt class="col-sm-4 text-muted">Payment Status</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge @(Model.FeeStatus == "Paid" ? "text-bg-success" : "text-bg-warning")">
+                                    @Model.FeeStatus
+                                </span>
+                            </dd>
+
+                            <dt class="col-sm-4 text-muted">Contact</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.StudentPhone)</dd>
+
+                            <dt class="col-sm-4 text-muted">Academic Status</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge text-bg-secondary">@Model.StudentStatus</span>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="card-footer bg-light">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="SID" />
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-person-x-fill me-1"></i> Delete Permanently
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                                Cancel & Keep Student
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

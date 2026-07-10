@@ -1,0 +1,68 @@
+﻿@model IEnumerable<SalonManagementSystem.Models.DailyFinanceSummary>
+
+@{
+    ViewData["Title"] = "Automated Daily Financial Logs";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Daily Base Finances</h2>
+            <p class="text-muted small">Automated EOD Ledger Accounting Summaries (Past 30 Days)</p>
+        </div>
+        <span class="badge bg-success p-2">System Status: Active Monitoring</span>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size: 14px;">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-3">Business Date</th>
+                        <th>Settled Bookings</th>
+                        <th>Gross Revenue</th>
+                        <th>Deposits Collected</th>
+                        <th>Outstanding Balance Left</th>
+                        <th class="pe-3">Log Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No automated financial log sheets have been locked by the background worker yet.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var log in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-bold text-primary">
+                                    @log.BusinessDate.ToString("dd MMM yyyy")
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">@log.TotalAppointmentsSettled Transactions</span>
+                                </td>
+                                <td class="fw-bold text-success">
+                                    Rs. @log.GrossRevenue.ToString("N2")
+                                </td>
+                                <td class="text-info">
+                                    Rs. @log.DepositsCollected.ToString("N2")
+                                </td>
+                                <td class="@(log.TotalRemainingDues > 0 ? "text-danger fw-bold" : "text-muted")">
+                                    Rs. @log.TotalRemainingDues.ToString("N2")
+                                </td>
+                                <td class="pe-3 text-muted small">
+                                    @log.TimestampGenerated.ToString("hh:mm tt | dd-MM")
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

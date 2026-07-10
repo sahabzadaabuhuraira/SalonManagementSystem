@@ -1,0 +1,94 @@
+﻿@model SalonManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Update Service Category</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-info card-outline shadow">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-pencil-square me-2"></i> Modify Category: <strong>@Model.CategoryName</strong>
+                        </h3>
+                    </div>
+
+                    <form asp-action="Edit">
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="CategoryID" />
+
+                            <div class="form-group mb-4">
+                                <label asp-for="CategoryName" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-tag-fill"></i></span>
+                                    <input asp-for="CategoryName" id="categoryInput" class="form-control" />
+
+                                    <button class="btn btn-outline-info dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        Presets
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Hair Styling')">Hair Styling</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Skin Care')">Skin Care</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Makeup & Bridal')">Makeup & Bridal</a></li>
+                                        <li><a class="dropdown-item" href="javascript:void(0)" onclick="setCategory('Nail Art')">Nail Art</a></li>
+                                    </ul>
+                                </div>
+                                <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryDescription" class="form-label fw-bold"></label>
+                                <textarea asp-for="CategoryDescription" class="form-control" rows="4">@Model.CategoryDescription</textarea>
+                                <span asp-validation-for="CategoryDescription" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light">
+                            <button type="submit" class="btn btn-info px-4 text-white shadow-sm">
+                                <i class="bi bi-save me-1"></i> Save Changes
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-box bg-light shadow-none border">
+                    <span class="info-box-icon bg-info"><i class="bi bi-info-circle"></i></span>
+                    <div class="info-box-content">
+                        <span class="info-box-text fw-bold">Note for Admin</span>
+                        <span class="info-box-number" style="font-weight: normal; font-size: 0.9rem;">
+                            Renaming a category will update the label for all services currently linked to it.
+                            Ensure the new name accurately represents the services within.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        function setCategory(val) {
+            document.getElementById('categoryInput').value = val;
+        }
+    </script>
+}

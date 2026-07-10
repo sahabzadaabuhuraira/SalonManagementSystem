@@ -1,0 +1,64 @@
+﻿@model SalonManagementSystem.Models.AppointmentDetail
+
+<div class="modal-header bg-info text-white">
+    <h5 class="modal-title fw-bold"><i class="bi bi-scissors me-2"></i>Add Services to Cart</h5>
+    <button type="button" class="btn-close btn-close-white" onclick="window.location.reload();" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+    <div class="row">
+        <div class="col-md-5 border-end">
+            <form asp-action="AddServicesModal" asp-controller="AppointmentDetails" onsubmit="submitCartForm(event, this)">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="AID" />
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Select Service Given</label>
+                    <select asp-for="ServiceID" class="form-select border-2" asp-items="ViewBag.ServiceID" required></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Assign Performing Stylist</label>
+                    <select asp-for="EID" class="form-select border-2" asp-items="ViewBag.EID" required></select>
+                </div>
+                <button type="submit" class="btn btn-info text-white fw-bold w-100 py-2 shadow-sm">Add Service Item</button>
+            </form>
+        </div>
+
+        <div class="col-md-7 bg-light p-3 rounded">
+            <h6 class="fw-bold text-muted text-uppercase small mb-2">Current Session Items</h6>
+            <div style="max-height: 220px; overflow-y: auto;">
+                <table class="table table-sm align-middle table-borderless mb-0">
+                    <tbody>
+                        @foreach (var item in ViewBag.CartItems)
+                        {
+                            <tr class="border-bottom py-1">
+                                <td>
+                                    <strong>@item.Service?.ServiceName</strong>
+                                    <br /><small class="text-muted"><i class="bi bi-person-badge small me-1"></i>@item.Employee?.EmployeeName</small>
+                                </td>
+                                <td class="text-end fw-bold text-success pe-2">
+                                    Rs. @item.Service?.ServicePrice.ToString("N0")
+                                </td>
+                                <td class="text-end" style="width: 40px;">
+                                    <form asp-action="RemoveServiceLineItem" asp-controller="AppointmentDetails" method="post" onsubmit="submitCartForm(event, this)" class="m-0 p-0">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.AppointmentDetailID" />
+                                        <button type="submit" class="btn btn-link link-danger p-1 text-decoration-none shadow-none" title="Remove Item">
+                                            <i class="bi bi-trash-fill fs-5"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between fw-bold fs-5 mt-3 border-top pt-2">
+                <span>Total Bill:</span>
+                <span class="text-dark">Rs. @Convert.ToDecimal(ViewBag.CartTotal).ToString("N0")</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer bg-light">
+    <button type="button" class="btn btn-success fw-bold w-100 py-2" onclick="window.location.reload();">Save Services</button>
+</div>

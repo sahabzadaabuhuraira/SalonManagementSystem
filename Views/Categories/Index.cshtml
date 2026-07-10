@@ -1,0 +1,151 @@
+﻿@model IEnumerable<SalonManagementSystem.Models.Category>
+
+@{
+    ViewData["Title"] = "Service Categories";
+}
+
+<div class="content-header py-3 bg-white border-bottom mb-4">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-sm-6">
+                <h2 class="m-0 text-info fw-bold"><i class="bi bi-tags-fill me-2"></i>Service Categories</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="card shadow-sm border mb-4">
+            <div class="card-body bg-light p-3">
+                <div class="row align-items-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-2 border-end-0 text-muted">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" id="directorySearchBox" onkeyup="filterDirectoryGrid()"
+                                   class="form-control border-2 border-start-0 py-2"
+                                   placeholder="Search categories by name or descriptive details..." />
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-6 text-md-end mt-2 mt-md-0">
+                        <span class="badge bg-dark-subtle text-dark border px-2.5 py-1.5 fw-semibold small">
+                            <i class="bi bi-funnel-fill me-1 text-info"></i>
+                            Active Matches: <span id="visibleRowCount" class="fw-bold">@Model.Count()</span> Row(s)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-info card-outline shadow mb-4">
+            <div class="card-header py-3 bg-white d-flex align-items-center justify-content-between">
+                <h3 class="card-title fw-bold m-0 text-dark">Manage Categories</h3>
+                <div class="card-tools">
+                    <a asp-action="Create" class="btn btn-sm btn-info text-white px-3 py-1.5 fw-bold shadow-sm">
+                        <i class="bi bi-plus-circle-fill me-1"></i> Add New Category
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-body p-0 table-responsive">
+                <table class="table table-hover table-striped align-middle mb-0" id="categoryDirectoryTable">
+                    <thead class="table-light text-uppercase small tracking-wider border-bottom">
+                        <tr>
+                            <th class="ps-4" style="width: 250px;">Category Name</th>
+                            <th>Category Description</th>
+                            <th class="text-center" style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="searchable-row">
+                                <td class="ps-4 fw-bold text-dark target-search-field">
+                                    <i class="bi bi-tag text-info me-2"></i>@item.CategoryName
+                                </td>
+                                <td class="target-search-field">
+                                    <span class="text-muted small">
+                                        @(string.IsNullOrEmpty(item.CategoryDescription) ? "No description provided." : item.CategoryDescription)
+                                    </span>
+                                </td>
+                                <td class="text-center pe-3">
+                                    <div class="btn-group shadow-sm border rounded bg-white">
+                                        <a asp-action="Edit" asp-route-id="@item.CategoryID" class="btn btn-sm btn-white bg-white text-info fw-bold border-0 btn-action-edit" title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.CategoryID" class="btn btn-sm btn-white bg-white text-secondary fw-bold border-0 border-start" title="Details">
+                                            <i class="bi bi-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.CategoryID" class="btn btn-sm btn-white bg-white text-danger fw-bold border-0 border-start" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                        <tr id="noResultsFallbackRow" style="display: none;">
+                            <td colspan="3" class="text-center py-5 text-muted bg-white">
+                                <i class="bi bi-tag-fill fs-2 d-block mb-2 text-info opacity-50"></i>
+                                No system categories match your current search criteria.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer py-2 bg-white border-top">
+                <small class="text-muted fw-semibold">
+                    Total Available System Sub-Classifications: <strong>@Model.Count()</strong>
+                </small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .btn-action-edit:hover {
+        background-color: #0dcaf0 !important;
+        color: white !important;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function filterDirectoryGrid() {
+            const inputField = document.getElementById("directorySearchBox");
+            const filterTextValue = inputField.value.toUpperCase().trim();
+
+            const rows = document.querySelectorAll(".searchable-row");
+            const fallbackRow = document.getElementById("noResultsFallbackRow");
+            const countDisplay = document.getElementById("visibleRowCount");
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const searchableFields = row.querySelectorAll(".target-search-field");
+                let isMatchFound = false;
+
+                searchableFields.forEach(field => {
+                    const txtValue = field.textContent || field.innerText;
+                    if (txtValue.toUpperCase().indexOf(filterTextValue) > -1) {
+                        isMatchFound = true;
+                    }
+                });
+
+                if (isMatchFound) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            countDisplay.innerText = visibleCount;
+            fallbackRow.style.display = visibleCount === 0 ? "" : "none";
+        }
+    </script>
+}

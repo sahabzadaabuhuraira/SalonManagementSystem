@@ -1,0 +1,73 @@
+﻿@model SalonManagementSystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Remove Client";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger">Delete Client Record</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-outline card-danger shadow">
+                    <div class="card-header">
+                        <h3 class="card-title text-danger">
+                            <i class="bi bi-person-x-fill me-2"></i>
+                            Confirm Deletion
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="alert alert-danger border-0">
+                            <h5><i class="icon bi bi-exclamation-triangle"></i> Action Required!</h5>
+                            Are you sure you want to remove <strong>@Model.CustomerName</strong>?
+                            This will delete their profile, contact history, and all associated special notes from the Cinderella Beauty Studio registry.
+                        </div>
+
+                        <dl class="row mt-4 px-3">
+                            <dt class="col-sm-4 text-muted">Customer Name</dt>
+                            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.CustomerName)</dd>
+
+                            <dt class="col-sm-4 text-muted">Phone Number</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.CustomerPhone)</dd>
+
+                            <dt class="col-sm-4 text-muted">First Joined</dt>
+                            <dd class="col-sm-8">@Model.FVisitDate.ToString("dd MMM yyyy")</dd>
+
+                            <dt class="col-sm-4 text-muted">Address</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.CustomerAddress)</dd>
+
+                            <dt class="col-sm-4 text-muted">Client Notes</dt>
+                            <dd class="col-sm-8">
+                                <span class="text-muted small">
+                                    @(string.IsNullOrEmpty(Model.Notes) ? "No notes recorded." : Model.Notes)
+                                </span>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="card-footer bg-light">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="CID" />
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash3-fill me-1"></i> Confirm Delete
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                                Cancel & Go Back
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

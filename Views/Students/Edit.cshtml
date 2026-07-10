@@ -1,0 +1,155 @@
+﻿@model SalonManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Update Enrollment";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Edit Student Record</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-success card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title">Editing Profile: <strong>@Model.StudentName</strong></h3>
+            </div>
+
+            <form asp-action="Edit">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="SID" />
+
+                    <div class="row">
+                        <div class="col-md-6 border-end">
+                            <h5 class="text-muted mb-3"><i class="bi bi-person-lines-fill me-2"></i>Personal Details</h5>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="StudentName" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input asp-for="StudentName" class="form-control" />
+                                </div>
+                                <span asp-validation-for="StudentName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="StudentCNIC" class="form-label fw-bold"></label>
+                                <input asp-for="StudentCNIC" class="form-control" />
+                                <span asp-validation-for="StudentCNIC" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="StudentAge" class="form-label fw-bold"></label>
+                                        <input asp-for="StudentAge" class="form-control" type="number" />
+                                        <span asp-validation-for="StudentAge" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="StudentPhone" class="form-label fw-bold"></label>
+                                        <input asp-for="StudentPhone" class="form-control" />
+                                        <span asp-validation-for="StudentPhone" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="StudentAddress" class="form-label fw-bold"></label>
+                                <textarea asp-for="StudentAddress" class="form-control" rows="2">@Model.StudentAddress</textarea>
+                                <span asp-validation-for="StudentAddress" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-3"><i class="bi bi-book me-2"></i>Academic & Finance</h5>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="EnrollmentDate" class="form-label fw-bold"></label>
+                                        <input asp-for="EnrollmentDate" type="date" class="form-control" />
+                                        <span asp-validation-for="EnrollmentDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label asp-for="CourseDuration" class="control-label fw-bold"></label>
+                                    <select asp-for="CourseDuration" class="form-select border-2">
+                                        <option value="1 Month">1 Month Fast Track</option>
+                                        <option value="2 Months">2 Months Professional</option>
+                                        <option value="3 Months">3 Months Master Course</option>
+                                        <option value="6 Months">6 Months Diploma</option>
+                                    </select>
+                                    <span asp-validation-for="CourseDuration" class="text-danger"></span>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="CompeletionDate" class="form-label fw-bold"></label>
+                                        <input asp-for="CompeletionDate" type="date" class="form-control" />
+                                        <span asp-validation-for="CompeletionDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Fee" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text text-success">Rs.</span>
+                                    <input asp-for="Fee" class="form-control" type="number" />
+                                </div>
+                                <span asp-validation-for="Fee" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="StudentStatus" class="form-label fw-bold"></label>
+                                        <select asp-for="StudentStatus" class="form-select">
+                                            <option value="Active">Active</option>
+                                            <option value="Completed">Completed</option>
+                                            <option value="Dropped">Dropped</option>
+                                            <option value="Suspended">Suspended</option>
+                                        </select>
+                                        <span asp-validation-for="StudentStatus" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="FeeStatus" class="form-label fw-bold"></label>
+                                        <select asp-for="FeeStatus" class="form-select">
+                                            <option value="Paid">Paid</option>
+                                            <option value="Partial">Partial</option>
+                                            <option value="Unpaid">Unpaid</option>
+                                        </select>
+                                        <span asp-validation-for="FeeStatus" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light text-end">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 me-2">Cancel</a>
+                    <button type="submit" class="btn btn-success px-5">
+                        <i class="bi bi-save me-1"></i> Update Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

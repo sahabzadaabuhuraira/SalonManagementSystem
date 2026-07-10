@@ -1,0 +1,31 @@
+﻿@model SalonManagementSystem.Models.Appointment
+
+<div class="modal-header bg-warning text-dark">
+    <h5 class="modal-title fw-bold"><i class="bi bi-calendar-plus me-2"></i>Open Fresh Booking Window</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<form asp-action="QuickBookModal" asp-controller="Appointments" method="post" onsubmit="window.submitModalForm(event, this)">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+
+        <div class="text-danger mb-2" asp-validation-summary="ModelOnly"></div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Customer Name</label>
+            <select asp-for="CID" class="form-select border-2" asp-items="ViewBag.CID" required>
+                <option value="">-- Choose Customer --</option>
+            </select>
+            <span asp-validation-for="CID" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Date & Time Schedule</label>
+            <input asp-for="BookingDate" type="datetime-local" class="form-control border-2" required />
+            <span asp-validation-for="BookingDate" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-warning fw-bold text-dark">Initialize Appointment</button>
+    </div>
+</form>

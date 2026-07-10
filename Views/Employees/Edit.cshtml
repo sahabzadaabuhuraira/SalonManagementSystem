@@ -1,0 +1,142 @@
+﻿@model SalonManagementSystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Edit Employee</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-info card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title">Updating Profile: <strong>@Model.EmployeeName</strong></h3>
+            </div>
+
+            <form asp-action="Edit">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="EID" />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="EmployeeName" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input asp-for="EmployeeName" class="form-control" />
+                                </div>
+                                <span asp-validation-for="EmployeeName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="EmployeeCNIC" class="form-label fw-bold"></label>
+                                <input asp-for="EmployeeCNIC" class="form-control" />
+                                <span asp-validation-for="EmployeeCNIC" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="EmployeeAge" class="form-label fw-bold"></label>
+                                        <input asp-for="EmployeeAge" class="form-control" />
+                                        <span asp-validation-for="EmployeeAge" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="EmployeePhone" class="form-label fw-bold"></label>
+                                        <input asp-for="EmployeePhone" class="form-control" />
+                                        <span asp-validation-for="EmployeePhone" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="EmployeeAddress" class="form-label fw-bold"></label>
+                                <textarea asp-for="EmployeeAddress" class="form-control" rows="3">@Model.EmployeeAddress</textarea>
+                                <span asp-validation-for="EmployeeAddress" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Specialization" class="form-label fw-bold"></label>
+                                <select asp-for="Specialization" class="form-control">
+                                    <option value="Hair Stylist">Hair Stylist</option>
+                                    <option value="Makeup Artist">Makeup Artist</option>
+                                    <option value="Skin Specialist">Skin Specialist</option>
+                                    <option value="Nail Artist">Nail Artist</option>
+                                </select>
+                                <span asp-validation-for="Specialization" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Salary" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">Rs.</span>
+                                    <input asp-for="Salary" class="form-control" type="number" />
+                                </div>
+                                <span asp-validation-for="Salary" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="JoiningDate" class="form-label fw-bold"></label>
+                                        <input asp-for="JoiningDate" type="date" class="form-control" />
+                                        <span asp-validation-for="JoiningDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="LeavingDate" class="form-label fw-bold"></label>
+                                        <input asp-for="LeavingDate" type="date" class="form-control" />
+                                        <span asp-validation-for="LeavingDate" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="EmployeeStatus" class="form-label fw-bold"></label>
+                                <select asp-for="EmployeeStatus" class="form-control">
+                                    <option value="Active">Active</option>
+                                    <option value="On Leave">On Leave</option>
+                                    <option value="Resigned">Resigned</option>
+                                    <option value="Terminated">Terminated</option>
+                                </select>
+                                <span asp-validation-for="EmployeeStatus" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="ApplicationUserId" class="form-label fw-bold text-muted">Linked System User ID</label>
+                                <input asp-for="ApplicationUserId" class="form-control bg-light" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light">
+                    <button type="submit" class="btn btn-info px-4">
+                        <i class="bi bi-check-circle-fill me-1"></i> Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

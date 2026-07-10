@@ -1,0 +1,110 @@
+﻿@model SalonManagementSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Academy Student Profile</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card card-success card-outline shadow">
+                    <div class="card-body box-profile">
+                        <div class="text-center">
+                            <img class="profile-user-img img-fluid img-circle shadow-sm border-success"
+                                 src="https://cdn-icons-png.flaticon.com/512/3429/3429433.png"
+                                 alt="Student profile picture">
+                        </div>
+                        <h3 class="profile-username text-center mt-3">@Model.StudentName</h3>
+                        <p class="text-muted text-center">ID: #STU-@Model.SID</p>
+
+                        <ul class="list-group list-group-unbordered mb-3">
+                            <li class="list-group-item">
+                                <b>Academic Status</b>
+                                <span class="float-end badge @(Model.StudentStatus == "Active" ? "text-bg-success" : "text-bg-info")">
+                                    @Model.StudentStatus
+                                </span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Fee Status</b>
+                                <span class="float-end badge @(Model.FeeStatus == "Paid" ? "text-bg-success" : "text-bg-warning")">
+                                    @Model.FeeStatus
+                                </span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Total Course Fee</b> <span class="float-end fw-bold text-dark">Rs. @Model.Fee.ToString("N0")</span>
+                            </li>
+                        </ul>
+                        <div class="d-grid gap-2">
+                            <a asp-action="Edit" asp-route-id="@Model?.SID" class="btn btn-success shadow-sm">
+                                <i class="bi bi-pencil-square me-1"></i> Update Enrollment
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header p-2 bg-light">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item"><a class="nav-link active" href="#details" data-bs-toggle="tab">Full Records</a></li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content">
+                            <div class="active tab-pane" id="details">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="text-success border-bottom pb-2"><i class="bi bi-person-lines-fill me-2"></i>Personal Info</h5>
+                                        <dl class="row mt-3">
+                                            <dt class="col-sm-5 text-muted">CNIC</dt>
+                                            <dd class="col-sm-7">@Html.DisplayFor(model => model.StudentCNIC)</dd>
+
+                                            <dt class="col-sm-5 text-muted">Age</dt>
+                                            <dd class="col-sm-7">@Model.StudentAge Years</dd>
+
+                                            <dt class="col-sm-5 text-muted">Phone</dt>
+                                            <dd class="col-sm-7 text-primary">@Html.DisplayFor(model => model.StudentPhone)</dd>
+
+                                            <dt class="col-sm-5 text-muted">Address</dt>
+                                            <dd class="col-sm-7">@Html.DisplayFor(model => model.StudentAddress)</dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <h5 class="text-success border-bottom pb-2"><i class="bi bi-calendar-check me-2"></i>Timeline</h5>
+                                        <dl class="row mt-3">
+                                            <dt class="col-sm-5 text-muted">Enrollment</dt>
+                                            <dd class="col-sm-7">@Model.EnrollmentDate.ToString("dd MMM yyyy")</dd>
+
+                                            <dt class="col-sm-5 text-muted">Completion</dt>
+                                            <dd class="col-sm-7">
+                                                @(Model.CompeletionDate.HasValue? Model.CompeletionDate.Value.ToString("dd MMM yyyy") : "In Progress")
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white text-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i> Return to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

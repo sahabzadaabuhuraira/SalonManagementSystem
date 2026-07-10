@@ -1,0 +1,94 @@
+﻿<!--begin::Sidebar-->
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <!--begin::Sidebar Brand-->
+    <div class="sidebar-brand"> <!--begin::Brand Link--> <a asp-controller="Home" asp-action="Index" class="brand-link"> <!--begin::Brand Image--> <img src="~/assets/Cinderella-Logo.png" alt="Cinderella Logo" class="brand-image opacity-75 shadow"> <!--end::Brand Image-->  </a> <!--end::Brand Link--> </div> <!--end::Sidebar Brand--> <!--begin::Sidebar Wrapper-->
+    <div class="sidebar-wrapper">
+        <nav class="mt-2">
+            <!--begin::Sidebar Menu-->
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+                <li class="nav-item">
+                    <a asp-controller="Home" asp-action="Index" class="nav-link active">
+                        <i class="nav-icon bi bi-speedometer"></i>
+                        <p>
+                            Dashboard
+                        </p>
+                    </a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-palette"></i>
+                        <p>
+                            Services Catalog
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Categories" asp-action="Index" class="nav-link">
+                                <i class="nav-icon bi bi-list-stars"></i>
+                                <p>Categories</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Services" asp-action="Index" class="nav-link">
+                                <i class="nav-icon bi bi-scissors"></i>
+                                <p>Services</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-shuffle"></i>
+                        <p>
+                            Studio Workflow
+                            <i class="nav-arrow bi bi-chevron-right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a asp-controller="Customers" asp-action="Index" class="nav-link">
+                                <i class="nav-icon bi bi-person-heart"></i>
+                                <p>Client Registry</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Appointments" asp-action="Index" class="nav-link">
+                                <i class="nav-icon bi bi-journal-check"></i>
+                                <p>Bookings</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Employees" asp-action="Index" class="nav-link">
+                        <i class="nav-icon bi bi-person-workspace"></i>
+                        <p>Studio Team</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Students" asp-action="Index" class="nav-link">
+                        <i class="nav-icon bi bi-person-video3"></i>
+                        <p>Students</p>
+                    </a>
+                </li>
+
+                <li class="nav-item mt-4 border-top pt-2">
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" id="sidebarLogoutForm" class="d-inline">
+                        @Html.AntiForgeryToken() <a href="javascript:void(0);" onclick="document.getElementById('sidebarLogoutForm').submit();" class="nav-link text-danger fw-bold">
+                            <i class="nav-icon bi bi-box-arrow-right text-danger"></i>
+                            <p>Logout</p>
+                        </a>
+                    </form>
+                </li>
+
+            </ul> <!--end::Sidebar Menu-->
+        </nav>
+    </div> <!--end::Sidebar Wrapper-->
+</aside> <!--end::Sidebar-->

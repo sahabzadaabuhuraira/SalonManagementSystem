@@ -1,0 +1,105 @@
+﻿@model SalonManagementSystem.Models.Service
+
+@{
+    ViewData["Title"] = "Add New Service";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Service Menu Management</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-info card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="bi bi-scissors me-2"></i> Add Treatment to Menu
+                </h3>
+            </div>
+
+            <form asp-action="Create">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 border-end">
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryID" class="form-label fw-bold">Service Category</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-folder2-open"></i></span>
+                                    <select asp-for="CategoryID" class="form-select" asp-items="ViewBag.CategoryID">
+                                        <option value="">-- Select Category --</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="CategoryID" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="ServiceName" class="form-label fw-bold"></label>
+                                <input asp-for="ServiceName" class="form-control" placeholder="e.g. Bridal Glow Facial, Protein Treatment" />
+                                <span asp-validation-for="ServiceName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="ServiceDescription" class="form-label fw-bold"></label>
+                                <textarea asp-for="ServiceDescription" class="form-control" rows="3" placeholder="Explain what is included in this service..."></textarea>
+                                <span asp-validation-for="ServiceDescription" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-4">
+                                <label asp-for="ServicePrice" class="form-label fw-bold">Service Charges</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-info-subtle">Rs.</span>
+                                    <input asp-for="ServicePrice" class="form-control form-control-lg fw-bold text-success" placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="ServicePrice" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Duration" class="form-label fw-bold">Estimated Time</label>
+                                <div class="input-group">
+                                    <input asp-for="Duration" class="form-control" placeholder="e.g. 45" />
+                                    <span class="input-group-text">Minutes</span>
+                                </div>
+                                <small class="text-muted">How long does this treatment usually take?</small>
+                                <span asp-validation-for="Duration" class="text-danger small"></span>
+                            </div>
+
+                            <div class="info-box bg-gradient-info shadow-sm mt-4">
+                                <span class="info-box-icon"><i class="bi bi-graph-up"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text">Menu Overview</span>
+                                    <span class="info-box-number" style="font-size: 0.85rem; font-weight: normal;">
+                                        You currently have <strong>@ViewBag.ServiceCount</strong> active services across
+                                        <strong>@ViewBag.CategoryCount</strong> categories.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light text-end">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 me-2">Cancel</a>
+                    <button type="submit" class="btn btn-info px-5 text-white shadow-sm">
+                        <i class="bi bi-plus-circle me-1"></i> Add Service
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

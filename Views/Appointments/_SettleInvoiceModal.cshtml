@@ -1,0 +1,72 @@
+﻿@model SalonManagementSystem.Models.Appointment
+
+<div class="modal-header bg-success text-white">
+    <h5 class="modal-title fw-bold"><i class="bi bi-credit-card me-2"></i>Final Payment Settlement</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form asp-action="SettleInvoiceModal" asp-controller="Appointments" method="post" onsubmit="executeFinalizeAndPrint(event, this)">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="AID" />
+    <input type="hidden" asp-for="CID" />
+    <input type="hidden" asp-for="BookingDate" />
+
+    <div class="modal-body">
+        <div class="bg-light p-3 rounded mb-3 border">
+            <strong>Client Name:</strong> @(Model?.Customer?.CustomerName ?? "No Name Mapped") <br />
+            <strong>Scheduled Date:</strong> @Model?.BookingDate.ToString("F")
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Total Bill Amount</label>
+                <input asp-for="TotalBill" id="mTotal" class="form-control bg-white fw-bold fs-5" readonly />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Advance Paid</label>
+                <input asp-for="AdvancePaid" id="mAdvance" class="form-control border-primary fw-bold fs-5 text-dark" oninput="runModalMath()" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Remaining Balance Due</label>
+                <input asp-for="RemainingPayment" id="mRemaining" class="form-control bg-light text-danger fw-bold fs-5" readonly />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Payment Status State</label>
+                <select asp-for="PaymentStatus" class="form-select border-2">
+                    <option value="Unpaid">Unpaid</option>
+                    <option value="Partial">Partial</option>
+                    <option value="Paid">Paid</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-success fw-bold">Finalize Order Invoice</button>
+    </div>
+</form>
+
+<script>
+    function runModalMath() {
+        const t = parseFloat(document.getElementById('mTotal').value) || 0;
+        const a = parseFloat(document.getElementById('mAdvance').value) || 0;
+        document.getElementById('mRemaining').value = (t - a).toFixed(2);
+    }
+    runModalMath();
+
+    function executeFinalizeAndPrint(event, formElement) {
+        event.preventDefault();
+
+
+        const appointmentId = formElement.querySelector("input[name='AID']").value;
+
+        if (appointmentId) {
+            window.open('/Appointments/PrintReceipt/' + appointmentId, '_blank', 'width=400,height=600,scrollbars=yes,resizable=yes');
+        }
+
+        if (typeof window.submitModalForm === 'function') {
+            window.submitModalForm(event, formElement);
+        } else {
+            $('#globalWorkflowModal').modal('hide');
+            window.location.reload();
+        }
+    }
+</script>

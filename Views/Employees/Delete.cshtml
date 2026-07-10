@@ -1,0 +1,75 @@
+﻿@model SalonManagementSystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger">Remove Employee</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-outline card-danger shadow">
+                    <div class="card-header">
+                        <h3 class="card-title text-danger">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                            Confirm Permanent Deletion
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="alert alert-warning border-0">
+                            <h5><i class="icon bi bi-info-circle"></i> Are you sure?</h5>
+                            You are about to remove <strong>@Model.EmployeeName</strong> from the system. This action cannot be undone.
+                        </div>
+
+                        <dl class="row mt-4 px-3">
+                            <dt class="col-sm-4 text-muted">Employee Name</dt>
+                            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.EmployeeName)</dd>
+
+                            <dt class="col-sm-4 text-muted">Contact Number</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.EmployeePhone)</dd>
+
+                            <dt class="col-sm-4 text-muted">Specialization</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge text-bg-info">@Model.Specialization</span>
+                            </dd>
+
+                            <dt class="col-sm-4 text-muted">Monthly Salary</dt>
+                            <dd class="col-sm-8">Rs. @Model.Salary.ToString("N0")</dd>
+
+                            <dt class="col-sm-4 text-muted">CNIC</dt>
+                            <dd class="col-sm-8">@Html.DisplayFor(model => model.EmployeeCNIC)</dd>
+
+                            <dt class="col-sm-4 text-muted">Status</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge text-bg-secondary">@Model.EmployeeStatus</span>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="card-footer bg-light">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="EID" />
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash-fill me-1"></i> Delete Employee
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                                Keep this Employee
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

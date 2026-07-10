@@ -1,0 +1,66 @@
+﻿@model SalonManagementSystem.Models.Category
+
+@{
+    ViewData["Title"] = "Remove Category";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger">Delete Service Category</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card card-outline card-danger shadow">
+                    <div class="card-header">
+                        <h3 class="card-title text-danger">
+                            <i class="bi bi-exclamation-circle-fill me-2"></i>
+                            Confirm Deletion
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="alert alert-danger border-0">
+                            <h5><i class="icon bi bi-trash3"></i> Careful!</h5>
+                            Deleting the <strong>@Model.CategoryName</strong> category will affect all services assigned to it. Make sure no active services are currently linked to this group.
+                        </div>
+
+                        <dl class="row mt-4 px-3">
+                            <dt class="col-sm-4 text-muted">Category ID</dt>
+                            <dd class="col-sm-8 text-monospace">#CAT-@Model.CategoryID</dd>
+
+                            <dt class="col-sm-4 text-muted">Category Name</dt>
+                            <dd class="col-sm-8 fw-bold text-dark">@Html.DisplayFor(model => model.CategoryName)</dd>
+
+                            <dt class="col-sm-4 text-muted">Description</dt>
+                            <dd class="col-sm-8">
+                                <span class="text-muted small">
+                                    @(string.IsNullOrEmpty(Model.CategoryDescription) ? "No description provided." : Model.CategoryDescription)
+                                </span>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="card-footer bg-light text-center">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="CategoryID" />
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash-fill me-1"></i> Delete Permanently
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                                Keep Category
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

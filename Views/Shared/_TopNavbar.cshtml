@@ -1,0 +1,56 @@
+﻿<nav class="app-header navbar navbar-expand bg-warning-subtle shadow-sm border-bottom border-warning">
+    <div class="container-fluid">
+        <ul class="navbar-nav align-items-center">
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-bold px-3 fs-5" data-lte-toggle="sidebar" href="#" role="button">
+                    <i class="bi bi-list"></i>
+                </a>
+            </li>
+            <li class="nav-item d-none d-md-inline-block ms-2">
+                <span class="navbar-text text-dark fw-bold text-uppercase tracking-wide small bg-white px-3 py-1.5 rounded-pill border border-warning shadow-sm">
+                    <i class="bi bi-laptop me-1 text-warning"></i> Desk Operation Console
+                </span>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="DailyFinancesLedger">
+                    <i class="bi bi-cash-coin me-2"></i> Daily Base Finances
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item px-2 d-none d-sm-inline-block">
+                <span class="text-muted small fw-semibold" id="navLiveClock">
+                    <i class="bi bi-clock me-1"></i> Loading Terminal Time...
+                </span>
+            </li>
+
+            <li class="nav-item px-2">
+                <a class="nav-link text-dark" data-lte-toggle="fullscreen" href="#" role="button">
+                    <i class="bi bi-arrows-fullscreen"></i>
+                </a>
+            </li>
+
+            <li class="nav-item dropdown user-menu ps-2 border-start border-light-subtle">
+                <a href="#" class="nav-link d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                    <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 32px; height: 32px;">
+                        <i class="bi bi-person-badge-fill fs-5"></i>
+                    </div>
+                    <span class="d-none d-md-inline fw-bold text-dark small">Desk Admin</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+<script>
+    function updateNavClock() {
+        const now = new Date();
+        document.getElementById('navLiveClock').innerHTML =
+            `<i class="bi bi-clock me-1 text-warning"></i> ` +
+            now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    setInterval(updateNavClock, 1000);
+    updateNavClock();
+</script>

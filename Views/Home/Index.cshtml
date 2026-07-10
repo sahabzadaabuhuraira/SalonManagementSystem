@@ -1,0 +1,215 @@
+﻿@model IEnumerable<SalonManagementSystem.Models.Service>
+
+@{
+    ViewData["Title"] = "Studio Overview Panel";
+}
+
+<main class="app-main">
+    <div class="app-content-header py-3 bg-white border-bottom mb-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-6">
+                    <h4 class="mb-0 fw-bold text-dark"><i class="bi bi-speedometer2 text-warning me-2"></i>Cinderella Beauty Studio & Academy</h4>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-end m-0">
+                        <li class="breadcrumb-item"><a asp-controller="Customers" asp-action="Create" class="text-decoration-none">Register Customer</a></li>
+                        <li class="breadcrumb-item active"><a asp-controller="Appointments" asp-action="Index" class="text-decoration-none">Quick Booking</a></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content">
+        <div class="container-fluid">
+
+            <div class="row mb-4">
+                <div class="col-12 col-sm-6 col-md-3 mb-3 mb-md-0">
+                    <div class="info-box shadow-sm border bg-white p-3 rounded d-flex align-items-center">
+                        <div class="info-box-icon bg-primary text-white rounded-circle fs-3 px-3 py-2 elevation-1 me-3"><i class="bi bi-people-fill"></i></div>
+                        <div class="info-box-content">
+                            <span class="info-box-text text-uppercase font-weight-bold small text-muted d-block">Total Clients</span>
+                            <span class="info-box-number h4 font-weight-bold text-dark mb-0">@ViewBag.TotalClientsCount</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 mb-3 mb-md-0">
+                    <div class="info-box shadow-sm border bg-white p-3 rounded d-flex align-items-center">
+                        <div class="info-box-icon bg-info text-white rounded-circle fs-3 px-3 py-2 elevation-1 me-3"><i class="bi bi-calendar2-check-fill"></i></div>
+                        <div class="info-box-content">
+                            <span class="info-box-text text-uppercase font-weight-bold small text-muted d-block">Active Bookings</span>
+                            <span class="info-box-number h4 font-weight-bold text-dark mb-0">@ViewBag.ActiveAppointmentsCount</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3 mb-3 mb-md-0">
+                    <div class="info-box shadow-sm border bg-white p-3 rounded d-flex align-items-center">
+                        <div class="info-box-icon bg-purple text-white rounded-circle fs-3 px-3 py-2 elevation-1 me-3" style="background-color: #6f42c1 !important;"><i class="bi bi-person-badge-fill"></i></div>
+                        <div class="info-box-content">
+                            <span class="info-box-text text-uppercase font-weight-bold small text-muted d-block">Active Stylists</span>
+                            <span class="info-box-number h4 font-weight-bold text-dark mb-0">@ViewBag.TotalEmployeesCount</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="info-box shadow-sm border bg-white p-3 rounded d-flex align-items-center">
+                        <div class="info-box-icon bg-success text-white rounded-circle fs-3 px-3 py-2 elevation-1 me-3"><i class="bi bi-journal-check"></i></div>
+                        <div class="info-box-content">
+                            <span class="info-box-text text-uppercase font-weight-bold small text-muted d-block">Treatment Menu</span>
+                            <span class="info-box-number h4 font-weight-bold text-dark mb-0">@ViewBag.TotalServicesCount</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-6">
+                    <div class="card mb-4 shadow-sm border-0 card-outline card-primary">
+                        <div class="card-header border-bottom bg-white py-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-title fw-bold m-0 text-dark"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Recent Desk Transactions</h3>
+                                <span class="badge bg-light text-dark border px-2 py-1">Real-Time Data Feed</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-0 table-responsive" style="max-height: 350px; overflow-y: auto;">
+                            <table class="table table-striped table-hover align-middle mb-0">
+                                <thead class="table-light text-uppercase small fw-bold">
+                                    <tr>
+                                        <th class="ps-3">Invoice ID</th>
+                                        <th>Settled Total</th>
+                                        <th>Payment State</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (ViewBag.RecentTransactions != null)
+                                    {
+                                        foreach (var appointment in ViewBag.RecentTransactions as List<SalonManagementSystem.Models.Appointment>)
+                                        {
+                                            <tr>
+                                                <td class="ps-3 fw-bold text-secondary">#@appointment.AID</td>
+                                                <td class="fw-bold text-success">Rs. @(Convert.ToDecimal(appointment.TotalBill).ToString("N0"))</td>
+                                                <td>
+                                                    <span class="badge @(appointment.PaymentStatus == "Paid" ? "bg-success" : appointment.PaymentStatus == "Partial" ? "bg-warning text-dark" : "bg-danger") px-2">
+                                                        @appointment.PaymentStatus
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="3" class="text-center py-4 text-muted small">No recent live invoice tracking sessions captured.</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header border-bottom bg-white py-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-title fw-bold m-0 text-dark"><i class="bi bi-scissors text-info me-2"></i>Active Service Menu Rates</h3>
+                                <a href="/Services/Index" class="btn btn-outline-secondary btn-sm fw-semibold"><i class="bi bi-list"></i> Manage Menu</a>
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive p-0" style="max-height: 350px; overflow-y: auto;">
+                            <table class="table table-striped table-hover align-middle mb-0">
+                                <thead class="table-light text-uppercase small fw-bold">
+                                    <tr>
+                                        <th class="ps-3">Treatment / Service Name</th>
+                                        <th>Base Price Rate</th>
+                                        <th>Status Code</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var service in Model)
+                                    {
+                                        <tr>
+                                            <td class="ps-3 fw-semibold text-dark">
+                                                <i class="bi bi-stars text-warning me-2"></i> @service.ServiceName
+                                            </td>
+                                            <td class="fw-bold text-success">Rs. @service.ServicePrice.ToString("N0")</td>
+                                            <td>
+                                                <span class="badge bg-success-subtle text-success border border-success px-2 py-0.5">Active</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card mb-4 shadow-sm border-0 card-outline card-success">
+                        <div class="card-header border-bottom bg-white py-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-title fw-bold m-0 text-dark"><i class="bi bi-award-fill text-primary me-2"></i>Active Performing Stylists</h3>
+                                <a href="/Employees/Index" class="link-primary text-decoration-none small fw-semibold">View Staff Directory</a>
+                            </div>
+                        </div>
+                        <div class="card-body py-2">
+                            <div class="d-flex align-items-center border-bottom py-3">
+                                <div class="fs-2 text-primary me-3 px-2"><i class="bi bi-shield-check"></i></div>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark fs-5">Active Team Allocation</span>
+                                    <span class="text-secondary small">All system stylists mapped to database schedules safely.</span>
+                                </div>
+                                <span class="ms-auto badge bg-success px-3 py-1 font-weight-bold">@ViewBag.TotalEmployeesCount Staffed</span>
+                            </div>
+                            <div class="d-flex align-items-center py-3">
+                                <div class="fs-2 text-warning me-3 px-2"><i class="bi bi-clock-history"></i></div>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold text-dark fs-5">Shift Verification Status</span>
+                                    <span class="text-secondary small">Verified system console tracking states active.</span>
+                                </div>
+                                <span class="ms-auto text-success small fw-bold"><i class="bi bi-circle-fill me-1 small"></i> Verified State</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header border-bottom bg-white py-3">
+                            <h3 class="card-title fw-bold m-0 text-dark"><i class="bi bi-building text-secondary me-2"></i>Studio Directory Index Overview</h3>
+                        </div>
+                        <div class="card-body py-2">
+                            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                                <p class="text-success m-0 fs-3"><i class="bi bi-person-badge-fill text-primary"></i></p>
+                                <p class="d-flex flex-column text-end m-0">
+                                    <span class="fw-bold text-dark fs-5">@ViewBag.TotalEmployeesCount Members</span>
+                                    <span class="text-secondary small text-uppercase fw-bold">Active Performing Stylists</span>
+                                </p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                                <p class="text-info m-0 fs-3"><i class="bi bi-journal-check text-warning"></i></p>
+                                <p class="d-flex flex-column text-end m-0">
+                                    <span class="fw-bold text-dark fs-5">@ViewBag.TotalServicesCount Options</span>
+                                    <span class="text-secondary small text-uppercase fw-bold">Configured Treatment Styles</span>
+                                </p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-3 mb-0">
+                                <p class="text-danger m-0 fs-3"><i class="bi bi-shield-lock-fill text-success"></i></p>
+                                <p class="d-flex flex-column text-end m-0">
+                                    <span class="fw-bold text-success small text-uppercase tracking-wider fw-bold">Verified Database State</span>
+                                    <span class="text-secondary small">System Console Mapped</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+
+}

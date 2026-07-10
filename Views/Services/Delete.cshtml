@@ -1,0 +1,70 @@
+﻿@model SalonManagementSystem.Models.Service
+
+@{
+    ViewData["Title"] = "Remove Service";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-danger">Delete Service</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card card-outline card-danger shadow">
+                    <div class="card-header">
+                        <h3 class="card-title text-danger">
+                            <i class="bi bi-exclamation-octagon-fill me-2"></i>
+                            Confirm Menu Removal
+                        </h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="alert alert-warning border-0">
+                            <h5><i class="icon bi bi-info-circle"></i> Are you sure?</h5>
+                            You are about to remove <strong>@Model.ServiceName</strong> from the active service menu. This treatment will no longer be available for new bookings.
+                        </div>
+
+                        <dl class="row mt-4 px-3">
+                            <dt class="col-sm-4 text-muted">Category</dt>
+                            <dd class="col-sm-8"><span class="badge text-bg-info">@Model.Category.CategoryName</span></dd>
+
+                            <dt class="col-sm-4 text-muted">Service Name</dt>
+                            <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.ServiceName)</dd>
+
+                            <dt class="col-sm-4 text-muted">Price</dt>
+                            <dd class="col-sm-8 text-success fw-bold">Rs. @Model.ServicePrice.ToString("N0")</dd>
+
+                            <dt class="col-sm-4 text-muted">Duration</dt>
+                            <dd class="col-sm-8">@Model.Duration Minutes</dd>
+
+                            <dt class="col-sm-4 text-muted">Description</dt>
+                            <dd class="col-sm-8 text-muted small">
+                                @(string.IsNullOrEmpty(Model.ServiceDescription) ? "No description provided." : Model.ServiceDescription)
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div class="card-footer bg-light">
+                        <form asp-action="Delete">
+                            <input type="hidden" asp-for="ServiceID" />
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="bi bi-trash3-fill me-1"></i> Remove from Menu
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                                Keep Service
+                            </a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

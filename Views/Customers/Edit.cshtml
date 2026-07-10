@@ -1,0 +1,90 @@
+﻿@model SalonManagementSystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Edit Client";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="text-indigo">Update Client Details</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-primary card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title">Editing: <strong>@Model.CustomerName</strong></h3>
+            </div>
+
+            <form asp-action="Edit">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="CID" />
+
+                    <div class="row">
+                        <div class="col-md-6 border-end">
+                            <div class="form-group mb-3">
+                                <label asp-for="CustomerName" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                    <input asp-for="CustomerName" class="form-control" placeholder="FullName" />
+                                </div>
+                                <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CustomerPhone" class="form-label fw-bold"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                    <input asp-for="CustomerPhone" class="form-control" placeholder="03XX-XXXXXXX" />
+                                </div>
+                                <span asp-validation-for="CustomerPhone" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CustomerAddress" class="form-label fw-bold"></label>
+                                <textarea asp-for="CustomerAddress" class="form-control" rows="2">@Model.CustomerAddress</textarea>
+                                <span asp-validation-for="CustomerAddress" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="FVisitDate" class="form-label fw-bold">First Visit Date</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-calendar-check"></i></span>
+                                    <input asp-for="FVisitDate" type="date" class="form-control" />
+                                </div>
+                                <span asp-validation-for="FVisitDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Notes" class="form-label fw-bold">Special Instructions / Notes</label>
+                                <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Mention allergies, hair types, or service preferences...">@Model.Notes</textarea>
+                                <span asp-validation-for="Notes" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light">
+                    <button type="submit" class="btn btn-indigo px-4 text-white" style="background-color: #6610f2;">
+                        <i class="bi bi-check2-circle me-1"></i> Update Registry
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

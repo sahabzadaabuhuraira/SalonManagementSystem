@@ -31,6 +31,20 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
+// 🟢 AUTO-MIGRATION EXECUTION
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        db.Database.Migrate(); // This automatically applies all pending migrations to Somee SQL Server
+    }
+    catch (Exception ex)
+    {
+        // Suppress or log migration errors gracefully on container startups
+        Console.WriteLine($"Migration Error: {ex.Message}");
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -73,19 +87,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Account}/{action=Login}/{id?}");
 
-// 🟢 AUTO-MIGRATION EXECUTION
-using (var scope = app.Services.CreateScope())
-{
-    try
-    {
-        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        db.Database.Migrate(); // This automatically applies all pending migrations to Somee SQL Server
-    }
-    catch (Exception ex)
-    {
-        // Suppress or log migration errors gracefully on container startups
-        Console.WriteLine($"Migration Error: {ex.Message}");
-    }
-}
 
 app.Run();

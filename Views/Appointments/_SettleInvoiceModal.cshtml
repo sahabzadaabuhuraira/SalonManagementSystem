@@ -30,10 +30,10 @@
             </div>
             <div class="col-md-6 mb-3">
                 <label class="form-label fw-bold">Payment Status State</label>
-                <select asp-for="PaymentStatus" class="form-select border-2">
-                    <option value="Unpaid">Unpaid</option>
-                    <option value="Partial">Partial</option>
-                    <option value="Paid">Paid</option>
+                <select asp-for="PaymentStatus" id="invoicePaymentStatus" class="form-select border-2">
+                    <option value="Unpaid" id="optUnpaid">Unpaid</option>
+                    <option value="Partial" id="optPartial">Partial</option>
+                    <option value="Paid" id="optPaid">Paid</option>
                 </select>
             </div>
         </div>
@@ -51,6 +51,17 @@
         document.getElementById('mRemaining').value = (t - a).toFixed(2);
     }
     runModalMath();
+
+    (function () {
+        const dropdown = document.getElementById("invoicePaymentStatus");
+        const optUnpaid = document.getElementById("optUnpaid");
+        const optPartial = document.getElementById("optPartial");
+
+        if (dropdown && dropdown.value === "Paid") {
+            if (optUnpaid) optUnpaid.style.display = "none";
+            if (optPartial) optPartial.style.display = "none";
+        }
+    })();   
 
     function executeFinalizeAndPrint(event, formElement) {
         event.preventDefault();

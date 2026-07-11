@@ -166,7 +166,7 @@ namespace SalonManagementSystem.Controllers
             
             <div class='divider'></div>
             
-            <p class='fw-bold' style='margin: 5px 0 2px 0; font-size: 12px;'>TREATMENTS Taken</p>
+            <p class='fw-bold' style='margin: 5px 0 2px 0; font-size: 12px;'>TREATMENTS TAKEN</p>
             <table>
                 {serviceRowsHtml}
             </table>

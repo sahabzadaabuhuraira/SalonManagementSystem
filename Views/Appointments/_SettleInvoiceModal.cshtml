@@ -29,6 +29,10 @@
                 <input asp-for="RemainingPayment" id="mRemaining" class="form-control bg-light text-danger fw-bold fs-5" readonly />
             </div>
             <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Discount (Rs.):</label>
+                <input asp-for="Discount" type="number" step="0.01" id="mDiscount" name="Discount" class="form-control border-primary fw-bold fs-5 text-dark" value="0.00" oninput="runModalMath()" />
+            </div>
+            <div class="col-md-6 mb-3">
                 <label class="form-label fw-bold">Payment Status State</label>
                 <select asp-for="PaymentStatus" id="invoicePaymentStatus" class="form-select border-2">
                     <option value="Unpaid" id="optUnpaid">Unpaid</option>
@@ -46,12 +50,28 @@
 
 <script>
     function runModalMath() {
-        const t = parseFloat(document.getElementById('mTotal').value) || 0;
-        const a = parseFloat(document.getElementById('mAdvance').value) || 0;
-        document.getElementById('mRemaining').value = (t - a).toFixed(2);
+        // 1. Get raw input values (default to 0 if empty or invalid)
+        const total = parseFloat(document.getElementById('mTotal')?.value) || 0;
+        const discount = parseFloat(document.getElementById('mDiscount')?.value) || 0;
+        const advance = parseFloat(document.getElementById('mAdvance')?.value) || 0;
+
+        // 2. Calculate final bill after applying discount (ensuring it doesn't drop below 0)
+        const netTotal = Math.max(0, total - discount);
+
+        // 3. Calculate remaining balance after advance payment
+        const remaining = netTotal - advance;
+
+        // 4. Update the remaining balance field on screen
+        const remainingInput = document.getElementById('mRemaining');
+        if (remainingInput) {
+            remainingInput.value = Math.max(0, remaining).toFixed(2);
+        }
     }
+
+    // Run math on initial modal render
     runModalMath();
 
+    // Lock payment status options if invoice is already marked "Paid"
     (function () {
         const dropdown = document.getElementById("invoicePaymentStatus");
         const optUnpaid = document.getElementById("optUnpaid");
@@ -61,7 +81,7 @@
             if (optUnpaid) optUnpaid.style.display = "none";
             if (optPartial) optPartial.style.display = "none";
         }
-    })();   
+    })();
 
     function executeFinalizeAndPrint(event, formElement) {
         event.preventDefault();

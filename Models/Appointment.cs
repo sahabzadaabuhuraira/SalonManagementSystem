@@ -22,6 +22,8 @@ namespace SalonManagementSystem.Models
 
         public decimal? RemainingPayment { get; set; }
 
+        public decimal Discount { get; set; } = 0.00m;
+
         public string? PaymentStatus { get; set; }
 
     }

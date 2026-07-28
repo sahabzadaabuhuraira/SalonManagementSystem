@@ -237,6 +237,9 @@ namespace SalonManagementSystem.Data.Migrations
                     b.Property<int>("CID")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("Discount")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("PaymentStatus")
                         .HasColumnType("nvarchar(max)");
 
